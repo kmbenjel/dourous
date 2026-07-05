@@ -1,0 +1,522 @@
+<title>صفحة المعلّم — أنشئ صفحة حجز دروسك مجانًا</title>
+<style>
+  :root{
+    --bg:#f4efe3; --surface:#fbf8f0; --surface-2:#efe7d5;
+    --ink:#182620; --ink-soft:#51625a; --ink-faint:#8a978f;
+    --line:#e3d8c1; --line-strong:#d3c4a4;
+    --accent:#0c5c43; --accent-deep:#094634; --accent-ink:#ffffff;
+    --gold:#a9792f; --gold-soft:#c9a24b; --gold-wash:#efe2c4;
+    --shadow:0 1px 2px rgba(24,38,32,.05),0 12px 32px -12px rgba(24,38,32,.18);
+    --font-display:"Noto Kufi Arabic","SF Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;
+    --font-body:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,sans-serif;
+    --r:16px; --r-sm:11px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0b1611; --surface:#12211a; --surface-2:#182c22;
+      --ink:#eee7d6; --ink-soft:#a7bab0; --ink-faint:#6f857a;
+      --line:#24382d; --line-strong:#2f4839;
+      --accent:#34a37b; --accent-deep:#238063; --accent-ink:#05130d;
+      --gold:#d8b979; --gold-soft:#e6cd95; --gold-wash:#2a3324;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 40px -16px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#f4efe3; --surface:#fbf8f0; --surface-2:#efe7d5;
+    --ink:#182620; --ink-soft:#51625a; --ink-faint:#8a978f;
+    --line:#e3d8c1; --line-strong:#d3c4a4;
+    --accent:#0c5c43; --accent-deep:#094634; --accent-ink:#ffffff;
+    --gold:#a9792f; --gold-soft:#c9a24b; --gold-wash:#efe2c4;
+    --shadow:0 1px 2px rgba(24,38,32,.05),0 12px 32px -12px rgba(24,38,32,.18);
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b1611; --surface:#12211a; --surface-2:#182c22;
+    --ink:#eee7d6; --ink-soft:#a7bab0; --ink-faint:#6f857a;
+    --line:#24382d; --line-strong:#2f4839;
+    --accent:#34a37b; --accent-deep:#238063; --accent-ink:#05130d;
+    --gold:#d8b979; --gold-soft:#e6cd95; --gold-wash:#2a3324;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 40px -16px rgba(0,0,0,.6);
+  }
+
+  *{box-sizing:border-box;}
+  #app{
+    direction:rtl; text-align:right;
+    font-family:var(--font-body);
+    color:var(--ink); background:var(--bg);
+    min-height:100vh; line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 40px;
+  }
+  #app :focus-visible{outline:2.5px solid var(--gold);outline-offset:2px;border-radius:6px;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.35;text-wrap:balance;margin:0;}
+  p{margin:0;}
+  button{font-family:inherit;cursor:pointer;}
+  input,textarea,select{font-family:inherit;}
+
+  /* ---------- shared shell ---------- */
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px;}
+  .topbar{max-width:640px;margin:0 auto;padding:20px 18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:.98rem;color:var(--ink);}
+  .brand .seal{width:30px;height:30px;flex:0 0 auto;}
+  .theme-btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-soft);
+    border-radius:999px;padding:7px 14px;font-size:.82rem;display:inline-flex;gap:6px;align-items:center;}
+  .theme-btn:hover{border-color:var(--gold-soft);color:var(--ink);}
+
+  /* ---------- builder hero ---------- */
+  .hero{text-align:center;padding:26px 0 8px;}
+  .eyebrow{font-family:var(--font-display);font-size:.72rem;letter-spacing:.18em;color:var(--gold);
+    display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;}
+  .eyebrow::before,.eyebrow::after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,var(--gold-soft));}
+  .eyebrow::before{background:linear-gradient(-90deg,transparent,var(--gold-soft));}
+  .hero h1{font-size:clamp(1.7rem,6vw,2.3rem);color:var(--ink);}
+  .hero p.lead{color:var(--ink-soft);margin-top:12px;font-size:1.03rem;}
+
+  /* ---------- form ---------- */
+  form{margin-top:22px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--r);box-shadow:var(--shadow);padding:20px 18px;}
+  .field{margin-bottom:16px;}
+  .field:last-child{margin-bottom:0;}
+  label.lb{display:block;font-family:var(--font-display);font-weight:700;font-size:.9rem;margin-bottom:7px;color:var(--ink);}
+  label.lb .opt{font-family:var(--font-body);font-weight:400;color:var(--ink-faint);font-size:.8rem;}
+  .hint{font-size:.78rem;color:var(--ink-faint);margin-top:6px;}
+  input.t,textarea.t,select.t{width:100%;background:var(--bg);border:1px solid var(--line-strong);
+    border-radius:var(--r-sm);padding:12px 13px;color:var(--ink);font-size:1rem;transition:border-color .15s,box-shadow .15s;}
+  textarea.t{resize:vertical;min-height:82px;line-height:1.6;}
+  input.t:focus,textarea.t:focus,select.t:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);}
+  input.t::placeholder,textarea.t::placeholder{color:var(--ink-faint);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .phonewrap{display:flex;flex-direction:row-reverse;gap:0;}
+  .phonewrap .cc{flex:0 0 auto;display:flex;align-items:center;padding:0 13px;background:var(--surface-2);
+    border:1px solid var(--line-strong);border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;
+    color:var(--ink-soft);font-weight:700;font-variant-numeric:tabular-nums;}
+  .phonewrap input{border-radius:var(--r-sm) 0 0 var(--r-sm);}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{border:1px solid var(--line-strong);background:var(--bg);color:var(--ink-soft);
+    border-radius:999px;padding:8px 14px;font-size:.9rem;transition:.15s;}
+  .chip:hover{border-color:var(--gold-soft);}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  .addcustom{display:flex;gap:8px;margin-top:10px;}
+  .addcustom input{flex:1;}
+  .mini-btn{border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);
+    border-radius:var(--r-sm);padding:0 16px;font-weight:700;font-size:.9rem;white-space:nowrap;}
+  .mini-btn:hover{border-color:var(--gold-soft);}
+
+  /* segmented */
+  .seg{display:flex;background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:4px;gap:4px;}
+  .seg button{flex:1;border:none;background:transparent;color:var(--ink-soft);padding:9px 6px;border-radius:8px;font-weight:700;font-size:.9rem;transition:.15s;}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);}
+
+  .gen-btn{width:100%;margin-top:6px;background:var(--accent);color:var(--accent-ink);border:none;
+    border-radius:var(--r-sm);padding:16px;font-family:var(--font-display);font-weight:700;font-size:1.08rem;
+    box-shadow:0 8px 22px -8px color-mix(in srgb,var(--accent) 70%,transparent);transition:.15s;}
+  .gen-btn:hover{background:var(--accent-deep);transform:translateY(-1px);}
+
+  /* ---------- live preview label ---------- */
+  .prev-head{display:flex;align-items:center;gap:12px;margin:32px 0 14px;color:var(--gold);font-family:var(--font-display);font-size:.78rem;letter-spacing:.14em;}
+  .prev-head::after{content:"";flex:1;height:1px;background:var(--line-strong);}
+
+  /* ---------- the card (shared preview + public) ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow);overflow:hidden;position:relative;}
+  .card .crown{height:7px;background:
+     repeating-linear-gradient(-45deg,var(--gold) 0 8px,transparent 8px 16px),
+     linear-gradient(90deg,var(--accent),var(--accent-deep));background-blend-mode:soft-light;}
+  .card-body{padding:26px 22px 24px;text-align:center;}
+  .medallion{width:104px;height:104px;margin:0 auto 4px;position:relative;display:grid;place-items:center;}
+  .medallion .star-bg{position:absolute;inset:0;color:var(--gold-soft);opacity:.9;}
+  .medallion .disc{width:74px;height:74px;border-radius:50%;
+    background:linear-gradient(150deg,var(--accent),var(--accent-deep));
+    display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-weight:700;font-size:2rem;
+    box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--gold-soft) 60%,transparent);overflow:hidden;}
+  .medallion .disc img{width:100%;height:100%;object-fit:cover;}
+  .card h2.name{font-size:1.5rem;margin-top:8px;color:var(--ink);}
+  .card .title-sub{color:var(--gold);font-family:var(--font-display);font-size:.95rem;margin-top:4px;font-weight:700;}
+  .card .bio{color:var(--ink-soft);margin:14px auto 0;max-width:44ch;font-size:1rem;}
+  .card .chips.show{justify-content:center;margin-top:18px;}
+  .card .chips.show .tag{background:var(--gold-wash);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold-soft) 45%,transparent);
+    border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:700;font-family:var(--font-display);}
+  .facts{margin:20px 0 4px;display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;}
+  .fact{display:flex;align-items:center;gap:12px;background:var(--surface);padding:13px 15px;text-align:right;}
+  .fact .ic{color:var(--accent);flex:0 0 auto;display:grid;place-items:center;width:22px;}
+  .fact .k{color:var(--ink-faint);font-size:.82rem;}
+  .fact .v{color:var(--ink);font-weight:700;margin-inline-start:auto;font-variant-numeric:tabular-nums;text-align:left;}
+  .fact .v.price{color:var(--accent);font-size:1.05rem;}
+  .wa-btn{margin-top:20px;width:100%;display:flex;align-items:center;justify-content:center;gap:11px;
+    background:#25D366;color:#05130d;border:none;border-radius:var(--r-sm);padding:16px;
+    font-family:var(--font-display);font-weight:700;font-size:1.1rem;text-decoration:none;
+    box-shadow:0 10px 26px -10px rgba(37,211,102,.7);transition:.15s;}
+  .wa-btn:hover{filter:brightness(1.04);transform:translateY(-1px);}
+  .wa-btn svg{width:23px;height:23px;flex:0 0 auto;}
+  .card-foot{border-top:1px solid var(--line);padding:14px;text-align:center;background:var(--surface-2);}
+  .card-foot .made{font-size:.8rem;color:var(--ink-faint);}
+  .card-foot a{color:var(--accent);font-weight:700;text-decoration:none;}
+  .card-foot a:hover{text-decoration:underline;}
+
+  /* ---------- result box ---------- */
+  .result{margin-top:20px;background:var(--surface);border:1px solid var(--accent);
+    border-radius:var(--r);padding:18px;box-shadow:var(--shadow);display:none;}
+  .result.on{display:block;animation:pop .4s ease;}
+  @keyframes pop{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .result h3{font-size:1.1rem;color:var(--ink);margin-bottom:4px;}
+  .result .sub{color:var(--ink-soft);font-size:.9rem;margin-bottom:14px;}
+  .linkbox{display:flex;gap:8px;flex-direction:row-reverse;}
+  .linkbox input{flex:1;background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--r-sm);
+    padding:11px 12px;color:var(--ink-soft);font-size:.85rem;direction:ltr;text-align:left;}
+  .copy-btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:var(--r-sm);padding:0 18px;font-weight:700;white-space:nowrap;}
+  .copy-btn:hover{background:var(--accent-deep);}
+  .result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+  .ra{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:var(--r-sm);
+    font-weight:700;text-decoration:none;font-size:.95rem;border:1px solid var(--line-strong);color:var(--ink);background:var(--bg);transition:.15s;}
+  .ra:hover{border-color:var(--gold-soft);}
+  .ra.wa{background:#25D366;color:#05130d;border-color:#25D366;}
+  .ra svg{width:18px;height:18px;}
+
+  /* ---------- public view ---------- */
+  #public{display:none;}
+  #public.on{display:block;}
+  #builder.off{display:none;}
+  .pub-wrap{max-width:520px;margin:0 auto;padding:22px 18px 30px;}
+  .pub-lead{text-align:center;color:var(--ink-faint);font-size:.82rem;letter-spacing:.06em;margin-bottom:14px;font-family:var(--font-display);}
+  .sticky-cta{position:fixed;bottom:0;left:0;right:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,transparent,var(--bg) 40%);display:none;z-index:20;}
+  .sticky-cta .inner{max-width:520px;margin:0 auto;}
+  .make-own{margin-top:22px;text-align:center;}
+  .make-own a{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line-strong);
+    background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 20px;text-decoration:none;font-weight:700;font-size:.92rem;transition:.15s;}
+  .make-own a:hover{border-color:var(--gold-soft);}
+  .make-own .seal{width:22px;height:22px;}
+
+  footer.site{max-width:640px;margin:34px auto 0;padding:20px 18px 0;border-top:1px solid var(--line);text-align:center;color:var(--ink-faint);font-size:.82rem;}
+
+  @media (max-width:480px){
+    .result-actions{grid-template-columns:1fr;}
+    .sticky-cta{display:block;}
+    #public .card .wa-btn{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+</style>
+
+<!-- reusable khatam (8-point star) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 100 100">
+    <polygon points="50,0 58,30.6 85.4,14.6 69.4,42 100,50 69.4,58 85.4,85.4 58,69.4 50,100 42,69.4 14.6,85.4 30.6,58 0,50 30.6,42 14.6,14.6 42,30.6"/>
+  </symbol>
+</svg>
+
+<div id="app">
+  <div class="topbar">
+    <div class="brand">
+      <svg class="seal" viewBox="0 0 100 100" fill="var(--gold)"><use href="#star"/></svg>
+      <span>صفحة المعلّم</span>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button">🌙 <span id="themeLbl">داكن</span></button>
+  </div>
+
+  <!-- ============ BUILDER ============ -->
+  <section id="builder">
+    <div class="wrap">
+      <div class="hero">
+        <div class="eyebrow">أداة مجانية</div>
+        <h1>أنشئ صفحة حجز دروسك في دقيقة</h1>
+        <p class="lead">اِملأ معلوماتك، واحصل على رابط أنيق تشاركه. من يفتحه يحجز درسه مباشرةً عبر واتساب — بدون حساب، بدون تعقيد.</p>
+      </div>
+
+      <form id="f" autocomplete="off">
+        <div class="field">
+          <label class="lb" for="name">الاسم</label>
+          <input class="t" id="name" placeholder="مثال: الأستاذ أحمد بنعلي" maxlength="60">
+        </div>
+
+        <div class="field">
+          <label class="lb" for="title">الصفة <span class="opt">(اختياري)</span></label>
+          <input class="t" id="title" placeholder="مثال: محفّظ للقرآن ومجاز في التجويد" maxlength="70">
+        </div>
+
+        <div class="field">
+          <label class="lb">المواد التي تدرّسها</label>
+          <div class="chips" id="subjChips"></div>
+          <div class="addcustom">
+            <input class="t" id="customSubj" placeholder="أضِف مادة أخرى…" maxlength="30">
+            <button type="button" class="mini-btn" id="addSubj">إضافة</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lb" for="bio">نبذة عنك <span class="opt">(اختياري)</span></label>
+          <textarea class="t" id="bio" placeholder="اكتب سطرين عن خبرتك ومنهجك في التدريس…" maxlength="280"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lb">نمط التدريس</label>
+          <div class="seg" id="modeSeg">
+            <button type="button" data-v="عبر الإنترنت" aria-pressed="true">عبر الإنترنت</button>
+            <button type="button" data-v="حضوري" aria-pressed="false">حضوري</button>
+            <button type="button" data-v="عبر الإنترنت وحضوري" aria-pressed="false">كلاهما</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lb" for="times">الأوقات المتاحة <span class="opt">(اختياري)</span></label>
+          <input class="t" id="times" placeholder="مثال: كل يوم بعد صلاة العصر" maxlength="60">
+        </div>
+
+        <div class="field">
+          <label class="lb">السعر <span class="opt">(اختياري)</span></label>
+          <div class="row2">
+            <input class="t" id="price" inputmode="numeric" placeholder="60" maxlength="6">
+            <select class="t" id="per">
+              <option value="للساعة">للساعة</option>
+              <option value="للحصة">للحصة</option>
+              <option value="للشهر">للشهر</option>
+              <option value="">بدون تحديد</option>
+            </select>
+          </div>
+          <div class="hint">السعر بالدرهم المغربي (DH).</div>
+        </div>
+
+        <div class="field">
+          <label class="lb" for="phone">رقم واتساب</label>
+          <div class="phonewrap">
+            <input class="t" id="phone" inputmode="tel" placeholder="6 12 34 56 78" maxlength="14">
+            <span class="cc">212+</span>
+          </div>
+          <div class="hint">أدخل رقمك بدون الصفر الأول. هذا الرقم الذي ستصل إليه طلبات الحجز.</div>
+        </div>
+
+        <button type="submit" class="gen-btn">✦ أنشئ رابط صفحتي</button>
+      </form>
+
+      <div class="result" id="result">
+        <h3>صفحتك جاهزة ✅</h3>
+        <p class="sub">انسخ هذا الرابط وشاركه مع طلابك، أو انشره على صفحتك في فيسبوك.</p>
+        <div class="linkbox">
+          <input id="linkOut" readonly>
+          <button class="copy-btn" id="copyBtn" type="button">نسخ</button>
+        </div>
+        <div class="result-actions">
+          <a class="ra" id="openBtn" href="#" target="_blank" rel="noopener">👁️ معاينة الصفحة</a>
+          <a class="ra wa" id="shareWa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.7c-.1.2-.3.3-.1.6.1.3.7 1.1 1.4 1.8.9.8 1.7 1 2 1.2.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l2 1c.3.1.4.2.5.3.1.2.1.7-.1 1.4Z"/></svg>
+            شارك عبر واتساب
+          </a>
+        </div>
+      </div>
+
+      <div class="prev-head">◆ معاينة مباشرة</div>
+      <div class="card" id="previewCard"></div>
+
+      <footer class="site">
+        صُنعت هذه الأداة بروح خدمة الناس — انشرها لمن ينفعه.
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============ PUBLIC ============ -->
+  <section id="public">
+    <div class="pub-wrap">
+      <div class="pub-lead">✦ صفحة حجز الدروس</div>
+      <div class="card" id="pubCard"></div>
+      <div class="make-own">
+        <a id="makeOwn" href="#">
+          <svg class="seal" viewBox="0 0 100 100" fill="var(--gold)"><use href="#star"/></svg>
+          أنشئ صفحتك المجانية أنت أيضًا
+        </a>
+      </div>
+    </div>
+    <div class="sticky-cta" id="stickyCta"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.setAttribute("dir","rtl"); root.setAttribute("lang","ar");
+
+  /* ---- theme toggle ---- */
+  var themeBtn=document.getElementById("themeBtn"), themeLbl=document.getElementById("themeLbl");
+  function curTheme(){
+    var s=root.getAttribute("data-theme");
+    if(s) return s;
+    return window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+  }
+  function paintThemeBtn(){var d=curTheme()==="dark";themeBtn.firstChild.textContent=d?"☀️ ":"🌙 ";themeLbl.textContent=d?"فاتح":"داكن";}
+  themeBtn.addEventListener("click",function(){
+    var next=curTheme()==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next); paintThemeBtn();
+  });
+  window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",paintThemeBtn);
+  paintThemeBtn();
+
+  /* ---- UTF-8 safe base64 ---- */
+  function enc(obj){
+    var s=JSON.stringify(obj);
+    var bytes=new TextEncoder().encode(s), bin="";
+    for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function dec(str){
+    try{
+      str=str.replace(/-/g,"+").replace(/_/g,"/");
+      while(str.length%4) str+="=";
+      var bin=atob(str), bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }catch(e){return null;}
+  }
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+  /* ---- subjects ---- */
+  var presets=["تحفيظ القرآن","التجويد","التفسير","اللغة العربية","الفقه","السيرة النبوية","العقيدة","الخط العربي"];
+  var chosen={}; presets.slice(0,2).forEach(function(p){chosen[p]=1;});
+  var custom=[];
+  var chipsWrap=document.getElementById("subjChips");
+  function renderChips(){
+    chipsWrap.innerHTML="";
+    presets.concat(custom).forEach(function(s){
+      var b=document.createElement("button");
+      b.type="button"; b.className="chip"; b.textContent=s;
+      b.setAttribute("aria-pressed",chosen[s]?"true":"false");
+      b.addEventListener("click",function(){chosen[s]=chosen[s]?0:1;b.setAttribute("aria-pressed",chosen[s]?"true":"false");update();});
+      chipsWrap.appendChild(b);
+    });
+  }
+  document.getElementById("addSubj").addEventListener("click",addCustom);
+  document.getElementById("customSubj").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addCustom();}});
+  function addCustom(){
+    var i=document.getElementById("customSubj"), v=i.value.trim();
+    if(!v) return;
+    if(presets.indexOf(v)<0 && custom.indexOf(v)<0) custom.push(v);
+    chosen[v]=1; i.value=""; renderChips(); update();
+  }
+  function selectedSubjects(){return presets.concat(custom).filter(function(s){return chosen[s];});}
+
+  /* ---- mode segmented ---- */
+  var mode="عبر الإنترنت";
+  document.querySelectorAll("#modeSeg button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#modeSeg button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true"); mode=b.dataset.v; update();
+    });
+  });
+
+  /* ---- gather ---- */
+  function ids(x){return document.getElementById(x);}
+  function gather(){
+    return {
+      n:ids("name").value.trim(),
+      t:ids("title").value.trim(),
+      s:selectedSubjects(),
+      b:ids("bio").value.trim(),
+      m:mode,
+      h:ids("times").value.trim(),
+      p:ids("price").value.replace(/[^\d]/g,""),
+      u:ids("per").value,
+      w:ids("phone").value.replace(/[^\d]/g,"")
+    };
+  }
+
+  /* ---- WhatsApp link ---- */
+  function waLink(d,subj){
+    var num=(d.w||"").replace(/^0+/,"");
+    if(num && num.length<=10 && num[0]!=="2") num="212"+num; // assume Morocco if local
+    var msg="السلام عليكم، شاهدت صفحتكم"+(d.n?" ("+d.n+")":"")+" وأودّ حجز درس"+(subj?" في "+subj:"")+". بارك الله فيكم 🌿";
+    return "https://wa.me/"+num+"?text="+encodeURIComponent(msg);
+  }
+
+  /* ---- render the card (used by preview + public) ---- */
+  function cardHTML(d,pub){
+    var name=d.n||"اسمك هنا";
+    var initial=(d.n||"؟").trim().charAt(0);
+    var disc = '<div class="disc">'+esc(initial)+'</div>';
+    var subs=d.s&&d.s.length?d.s:["تحفيظ القرآن"];
+    var chipsHtml='<div class="chips show">'+subs.map(function(s){return '<span class="tag">'+esc(s)+'</span>';}).join("")+'</div>';
+
+    var facts="";
+    if(d.m) facts+=fact('📍',"النمط",d.m);
+    if(d.h) facts+=fact('🕌',"الأوقات",d.h);
+    if(d.p) facts+='<div class="fact"><span class="ic">💳</span><span class="k">السعر</span><span class="v price">'+esc(d.p)+" DH"+(d.u?' <span style="color:var(--ink-faint);font-weight:400;font-size:.85em">'+esc(d.u)+"</span>":"")+'</span></div>';
+    var factsHtml=facts?'<div class="facts">'+facts+'</div>':"";
+
+    var wa=waLink(d,subs[0]);
+    var waBtn=(d.w)
+       ? '<a class="wa-btn" href="'+wa+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.7c-.1.2-.3.3-.1.6.1.3.7 1.1 1.4 1.8.9.8 1.7 1 2 1.2.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l2 1c.3.1.4.2.5.3.1.2.1.7-.1 1.4Z"/></svg>احجز عبر واتساب</a>'
+       : '<a class="wa-btn" style="opacity:.5;pointer-events:none" href="#">أضِف رقم واتساب لتفعيل الحجز</a>';
+
+    return ''
+      +'<div class="crown"></div>'
+      +'<div class="card-body">'
+        +'<div class="medallion"><svg class="star-bg" viewBox="0 0 100 100" fill="currentColor"><use href="#star"/></svg>'+disc+'</div>'
+        +'<h2 class="name">'+esc(name)+'</h2>'
+        +(d.t?'<div class="title-sub">'+esc(d.t)+'</div>':'')
+        +chipsHtml
+        +(d.b?'<p class="bio">'+esc(d.b)+'</p>':'')
+        +factsHtml
+        +waBtn
+      +'</div>'
+      +'<div class="card-foot"><p class="made">صُنعت عبر <a href="'+baseUrl()+'" '+(pub?'':'')+'>أداة «صفحة المعلّم»</a> — أنشئ صفحتك مجانًا</p></div>';
+  }
+  function fact(ic,k,v){return '<div class="fact"><span class="ic">'+ic+'</span><span class="k">'+k+'</span><span class="v">'+esc(v)+'</span></div>';}
+
+  function baseUrl(){return location.origin+location.pathname;}
+
+  /* ---- live preview ---- */
+  var previewCard=document.getElementById("previewCard");
+  function update(){ previewCard.innerHTML=cardHTML(gather(),false); }
+  ["name","title","bio","times","price","per","phone"].forEach(function(id){
+    ids(id).addEventListener("input",update);
+    ids(id).addEventListener("change",update);
+  });
+
+  /* ---- generate link ---- */
+  var result=document.getElementById("result");
+  document.getElementById("f").addEventListener("submit",function(e){
+    e.preventDefault();
+    var d=gather();
+    if(!d.n){ ids("name").focus(); ids("name").style.borderColor="var(--gold)"; return; }
+    if(!d.w){ ids("phone").focus(); ids("phone").style.borderColor="var(--gold)"; return; }
+    var link=baseUrl()+"#s="+enc(d);
+    ids("linkOut").value=link;
+    ids("openBtn").href=link;
+    ids("shareWa").href="https://wa.me/?text="+encodeURIComponent("صفحة حجز دروسي 🌿 احجز مباشرةً من هنا:\n"+link);
+    result.classList.add("on");
+    result.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  document.getElementById("copyBtn").addEventListener("click",function(){
+    var el=ids("linkOut"); el.select();
+    navigator.clipboard.writeText(el.value).then(function(){
+      var b=document.getElementById("copyBtn"); b.textContent="✓ تم النسخ";
+      setTimeout(function(){b.textContent="نسخ";},1800);
+    }).catch(function(){document.execCommand("copy");});
+  });
+
+  /* ---- routing: public vs builder ---- */
+  function route(){
+    var h=location.hash;
+    if(h.indexOf("#s=")===0){
+      var d=dec(h.slice(3));
+      if(d){
+        document.getElementById("builder").classList.add("off");
+        document.getElementById("public").classList.add("on");
+        document.getElementById("pubCard").innerHTML=cardHTML(d,true);
+        var wa=waLink(d,(d.s&&d.s[0])||"");
+        if(d.w){
+          document.getElementById("stickyCta").innerHTML=
+            '<div class="inner"><a class="wa-btn" href="'+wa+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.7c-.1.2-.3.3-.1.6.1.3.7 1.1 1.4 1.8.9.8 1.7 1 2 1.2.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l2 1c.3.1.4.2.5.3.1.2.1.7-.1 1.4Z"/></svg>احجز عبر واتساب</a></div>';
+        }
+        document.getElementById("makeOwn").href=baseUrl();
+        document.title=(d.n?d.n+" — ":"")+"حجز الدروس";
+        return;
+      }
+    }
+    // builder mode
+    document.getElementById("builder").classList.remove("off");
+    document.getElementById("public").classList.remove("on");
+    renderChips(); update();
+  }
+  window.addEventListener("hashchange",route);
+  route();
+})();
+</script>
